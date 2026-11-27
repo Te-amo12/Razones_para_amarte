@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor ❤</title>
+<style>
+  body { margin: 0; min-height: 100vh; font-family: Georgia, serif; color: #6b2140;
+         text-align: center; background: linear-gradient(#ffe4ee, #ffc2d8); overflow-x: hidden; }
+  main { max-width: 600px; margin: 0 auto; padding: 32px 16px; }
+  .oso { font-size: 5rem; animation: latir 1.5s ease-in-out infinite; }
+  @keyframes latir { 50% { transform: scale(1.15); } }
+  .caja { background: #fff8fb; border-radius: 20px; padding: 24px; margin: 24px 0; line-height: 1.8; }
+  button { background: #e0457b; color: white; border: 0; border-radius: 30px; padding: 14px 28px; font-size: 1rem; }
+  .flota { position: fixed; bottom: -50px; pointer-events: none; animation: subir 6s linear forwards; }
+  @keyframes subir { to { transform: translateY(-115vh); opacity: 0; } }
+  body { background: linear-gradient(135deg, #ffe4ee, #ffc2d8, #e9c6ff, #ffd6c9); background-size: 300% 300%; animation: fondo 10s ease infinite alternate; }
+  @keyframes fondo { to { background-position: 100% 100%; } }
+  #portada { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; gap: 16px; background: #ffc2d8; transition: opacity .8s, visibility .8s; }
+  #portada.fuera { opacity: 0; visibility: hidden; }
+  #sobre { font-size: 6rem; background: none; animation: latir 1.2s infinite; }
+  h1 { text-shadow: 0 0 16px white; }
+  .caja { box-shadow: 0 10px 30px #c2185b44; }
+  button { cursor: pointer; transition: transform .2s; }
+  button:active { transform: scale(.9); }
+  .girar { animation: girar .6s; }
+  @keyframes girar { from { transform: rotateY(90deg) scale(.8); } }
+</style>
+</head>
+<body>
+<div id="portada">
+  <button id="sobre" aria-label="Abrir carta">💌</button>
+  <p>Toca el sobre, amor</p>
+</div>
+<main>
+  <div class="oso">🧸</div>
+  <h1>Buenos días, amor ❤</h1>
+  <p class="caja">Amor, te amo demasiado. Quiero agradecerte por permitirme estar en tu vida otra vez. Estar contigo es lo más feliz que me puede pasar. Pienso en ti cada día y quisiera que lo nuestro nunca acabe.</p>
+  <h2>Razones por las que te amo mucho</h2>
+  <p class="caja" id="razon">Toca el botón 💌</p>
+  <button id="otra">Ver una razón 💕</button>
+  <h2>¿Me amas? 🥺</h2>
+  <button id="si">Sí 💖</button>
+  <button id="no">No 🙈</button>
+</main>
+<script>
+  const razones = [
+    'Porque me permites estar en tu vida otra vez.',
+    'Porque estar contigo es lo más feliz que me puede pasar.',
+    'Porque pienso en ti cada día y me haces sonreír.',
+    'Porque contigo quiero algo que nunca acabe.'
+  ];
+  let i = 0;
+  document.getElementById('otra').addEventListener('click', () => {
+    const r = document.getElementById('razon');
+    r.textContent = razones[i];
+    r.classList.remove('girar');
+    void r.offsetWidth;
+    r.classList.add('girar');
+    for (let n = 0; n < 8; n++) lanzar();
+    i = (i + 1) % razones.length;
+  });
+  const cosas = ['❤', '💖', '🧸', '🌸', '💌'];
+  function lanzar() {
+    const c = document.createElement('span');
+    c.className = 'flota';
+    c.textContent = cosas[Math.floor(Math.random() * cosas.length)];
+    c.style.left = Math.random() * 90 + 'vw';
+    c.style.fontSize = 16 + Math.random() * 20 + 'px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }
+  setInterval(lanzar, 500);
+
+  document.getElementById('sobre').addEventListener('click', () => {
+    document.getElementById('portada').classList.add('fuera');
+  });
+  document.getElementById('si').addEventListener('click', (e) => {
+    e.target.textContent = '¡Yo te amo más! 🧸💖';
+    document.getElementById('no').hidden = true;
+    for (let n = 0; n < 60; n++) setTimeout(lanzar, n * 40);
+  });
+  const no = document.getElementById('no');
+  function escapar(e) {
+    e.preventDefault();
+    no.style.position = 'fixed';
+    no.style.left = Math.random() * (innerWidth - no.offsetWidth) + 'px';
+    no.style.top = Math.random() * (innerHeight - no.offsetHeight) + 'px';
+  }
+  no.addEventListener('pointerenter', escapar);
+  no.addEventListener('pointerdown', escapar);
+</script>
+</body>
+</html>
